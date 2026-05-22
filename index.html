@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Better Living Reviews — Science-Backed Supplement Reviews</title>
+  <meta name="description" content="Independent, expert-led supplement reviews for everyone, worldwide. Vitamins, minerals, adaptogens and more — backed by real science, zero bias." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Better Living Reviews" />
+  <meta property="og:description" content="Science-backed supplement reviews. No fluff. No bias. Just truth." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Better Living Reviews" />
+  <meta name="twitter:description" content="Science-backed supplement reviews for everyone, everywhere." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS  (Batch 1 — locked)
+    ============================================================ */
+    :root {
+      --forest:      #0c2416;
+      --mid-green:   #1a4530;
+      --light-green: #2d6b4a;
+      --gold:        #c49a4a;
+      --gold-light:  #e8d5a3;
+      --gold-pale:   #f7f0e0;
+      --cream:       #f7f4ef;
+      --cream-dark:  #ece8e0;
+      --white:       #ffffff;
+      --ink:         #131313;
+      --ink-mid:     #4a4a4a;
+      --ink-light:   #8a8a8a;
+      --border:      #ddd8cc;
+      --near-black:  #060e08;
+      --serif:       'Cormorant Garamond', Georgia, serif;
+      --sans:        'Outfit', sans-serif;
+      --nav-h:       72px;
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html   { scroll-behavior: smooth; }
+    body   { font-family: var(--sans); background: var(--cream); color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a      { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--sans); border: none; }
+    img    { display: block; max-width: 100%; }
+    ul     { list-style: none; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    .tag { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .gold-rule { width: 48px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+    .section-title { font-family: var(--serif); font-size: clamp(2.2rem,4vw,3.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; color: var(--forest); }
+
+    .reveal       { opacity:0; transform:translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left  { opacity:0; transform:translateX(-26px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal-right { opacity:0; transform:translateX(26px);  transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in, .reveal-left.in, .reveal-right.in { opacity:1; transform:translate(0); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 30px; background: var(--forest); color: var(--cream);
+      border-radius: 7px; border: 2px solid var(--forest);
+      font-size: .88rem; font-weight: 600; letter-spacing: .04em;
+      transition: background .22s, border-color .22s, transform .22s, box-shadow .22s;
+    }
+    .btn-primary:hover { background: var(--mid-green); border-color: var(--mid-green); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(12,36,22,.18); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 26px; background: transparent; color: var(--forest);
+      border-radius: 7px; border: 2px solid rgba(12,36,22,.22);
+      font-size: .88rem; font-weight: 500; letter-spacing: .03em;
+      transition: border-color .22s, background .22s, transform .22s;
+    }
+    .btn-ghost:hover { border-color: var(--forest); background: rgba(12,36,22,.04); transform: translateY(-2px); }
+
+    /* ============================================================
+       NAVIGATION  (Batch 2)
+    ============================================================ */
+    .nav {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      height: var(--nav-h); display: flex; align-items: center;
+      transition: background .35s, box-shadow .35s, height .35s;
+    }
+    .nav.scrolled {
+      height: 60px; background: rgba(247,244,239,.96);
+      backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner { width:100%; max-width:1240px; margin:0 auto; padding:0 32px; display:flex; align-items:center; }
+
+    /*
+      LOGO SLOT
+      ─────────────────────────────────────────────────────────
+      TO USE YOUR OWN LOGO IMAGE:
+        1. Delete the <a class="logo"> block below entirely.
+        2. Replace with:
+             <a href="/" class="logo-img">
+               <img src="your-logo.png" alt="Better Living Reviews" height="42">
+             </a>
+        3. Add CSS: .logo-img { display:flex; align-items:center; margin-right:auto; }
+    */
+    .logo { display:flex; align-items:center; gap:11px; margin-right:auto; flex-shrink:0; }
+    .logo-mark { width:38px; height:38px; flex-shrink:0; transition: transform .4s; }
+    .logo:hover .logo-mark { transform: rotate(-6deg) scale(1.05); }
+    .logo-wordmark-main { font-family:var(--serif); font-size:1.05rem; font-weight:600; letter-spacing:-.01em; color:var(--forest); display:block; }
+    .logo-wordmark-sub  { font-family:var(--sans); font-size:.6rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); display:block; margin-top:2px; }
+
+    .nav-links { display:flex; align-items:center; gap:36px; margin-right:36px; }
+    .nav-links a { font-size:.84rem; font-weight:500; color:var(--ink-mid); letter-spacing:.025em; position:relative; padding-bottom:2px; transition:color .2s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1.5px; background:var(--gold); transition:width .28s cubic-bezier(.4,0,.2,1); }
+    .nav-links a:hover { color:var(--forest); }
+    .nav-links a:hover::after { width:100%; }
+
+    /*
+      SOCIAL ICON LINKS — NAV
+      ─────────────────────────────────────────────────────────
+      Replace the href values with your real URLs:
+        Pinterest : https://pinterest.com/YOUR-HANDLE
+        Facebook  : https://facebook.com/YOUR-PAGE
+        GitHub    : https://github.com/YOUR-ORG
+    */
+    .nav-socials { display:flex; align-items:center; gap:6px; margin-right:20px; }
+    .soc-btn { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-light); background:none; border:none; transition:color .2s, background .2s; }
+    .soc-btn:hover { color:var(--forest); background:var(--cream-dark); }
+
+    .nav-cta { display:inline-flex; align-items:center; gap:7px; padding:9px 20px; background:var(--forest); color:var(--cream); border-radius:6px; font-size:.8rem; font-weight:600; letter-spacing:.04em; transition:background .2s, transform .2s; white-space:nowrap; }
+    .nav-cta:hover { background:var(--mid-green); transform:translateY(-1px); }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px; margin-left:8px; }
+    .hamburger span { display:block; width:22px; height:1.5px; background:var(--forest); transition:transform .3s, opacity .3s; transform-origin:center; }
+    .hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-drawer { position:fixed; inset:0; z-index:99; background:var(--forest); display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .35s; }
+    .mobile-drawer.open { opacity:1; pointer-events:all; }
+    .mobile-drawer nav { display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:40px; }
+    .mobile-drawer nav a { font-family:var(--serif); font-size:clamp(2rem,7vw,3.4rem); font-weight:300; color:var(--cream); line-height:1.2; transition:color .2s; padding:4px 0; }
+    .mobile-drawer nav a:hover { color:var(--gold); }
+    .mob-divider { width:40px; height:1px; background:rgba(196,154,74,.35); margin:28px auto; }
+    .mob-socials { display:flex; gap:28px; }
+    .mob-socials a { font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,244,239,.45); transition:color .2s; }
+    .mob-socials a:hover { color:var(--gold); }
+
+    /* ============================================================
+       HERO  (Batch 2 — with Batch 2 edits applied)
+    ============================================================ */
+    .hero { min-height:100vh; padding:calc(var(--nav-h) + 60px) 0 80px; display:flex; align-items:center; position:relative; overflow:hidden; background:var(--cream); }
+    .hero-bg { position:absolute; inset:0; pointer-events:none; z-index:0; }
+    .hero-bg::before { content:''; position:absolute; width:820px; height:820px; border-radius:50%; background:radial-gradient(circle,rgba(196,154,74,.11) 0%,rgba(196,154,74,.04) 45%,transparent 70%); top:-260px; right:-280px; }
+    .hero-bg::after  { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(12,36,22,.05) 0%,transparent 70%); bottom:-160px; left:-200px; }
+
+    .hero-botanical { position:absolute; top:80px; right:0; width:340px; opacity:.055; pointer-events:none; z-index:0; }
+
+    .hero-inner { position:relative; z-index:1; width:100%; max-width:1240px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+
+    .hero-h1 { font-family:var(--serif); font-size:clamp(3rem,5.2vw,5.2rem); font-weight:600; line-height:1.04; letter-spacing:-.02em; color:var(--forest); margin-bottom:26px; opacity:0; transform:translateY(16px); animation:fadeUp .8s .1s ease forwards; }
+    .hero-h1 em { font-style:italic; font-weight:300; color:var(--light-green); }
+    .hero-sub { font-size:1.05rem; font-weight:300; color:var(--ink-mid); line-height:1.82; max-width:480px; margin-bottom:40px; opacity:0; transform:translateY(14px); animation:fadeUp .8s .26s ease forwards; }
+    .hero-ctas { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:52px; opacity:0; transform:translateY(12px); animation:fadeUp .7s .42s ease forwards; }
+
+    .trust-strip { display:flex; align-items:center; gap:20px; flex-wrap:wrap; opacity:0; transform:translateY(10px); animation:fadeUp .7s .58s ease forwards; }
+    .trust-stars { display:flex; gap:2px; font-size:.95rem; color:var(--gold); }
+    .trust-text  { font-size:.8rem; color:var(--ink-light); line-height:1.5; }
+    .trust-sep   { width:1px; height:24px; background:var(--border); }
+    .trust-badge { display:flex; align-items:center; gap:6px; font-size:.78rem; color:var(--ink-light); }
+    .trust-badge-dot { width:8px; height:8px; border-radius:50%; background:#3d9970; flex-shrink:0; }
+
+    /* Hero cards */
+    .hero-cards { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:14px; opacity:0; transform:translateX(20px); animation:fadeRight .9s .4s ease forwards; }
+    .hcard { background:var(--white); border-radius:14px; padding:22px; border:1px solid rgba(221,216,204,.6); box-shadow:0 4px 24px rgba(12,36,22,.07); transition:transform .3s, box-shadow .3s; position:relative; overflow:hidden; }
+    .hcard:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(12,36,22,.12); }
+    .hcard::before { content:''; position:absolute; top:0; left:0; right:0; height:2.5px; background:linear-gradient(90deg,var(--gold) 0%,rgba(196,154,74,.2) 100%); }
+    .hcard-wide { grid-column:1/-1; }
+    .hcard-eyebrow { font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:7px; }
+    .hcard-name { font-family:var(--serif); font-size:1.12rem; font-weight:600; color:var(--forest); line-height:1.25; margin-bottom:7px; }
+    .hcard-desc { font-size:.8rem; color:var(--ink-mid); line-height:1.6; margin-bottom:12px; }
+    .hcard-meta { display:flex; align-items:center; gap:8px; }
+    .mini-stars { display:flex; gap:1px; font-size:.75rem; color:var(--gold); }
+    .mini-stars .dim { opacity:.28; }
+    .hcard-rating-text { font-size:.75rem; color:var(--ink-light); }
+    .hcard-pill { display:inline-block; padding:3px 9px; border-radius:12px; font-size:.65rem; font-weight:600; margin-top:10px; }
+    .pill-green { background:#e8f4ed; color:#1e6640; }
+    .pill-gold  { background:var(--gold-pale); color:#7a5920; }
+    .score-badge { position:absolute; top:16px; right:16px; width:42px; height:42px; border-radius:10px; background:var(--forest); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .score-n { font-size:.9rem; font-weight:700; color:var(--gold); line-height:1; }
+    .score-l { font-size:.42rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:rgba(247,244,239,.55); margin-top:2px; }
+
+    @keyframes fadeUp   { to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeRight{ to { opacity:1; transform:translateX(0); } }
+    @keyframes pulse    { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+    @keyframes float    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes cardIn   { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ============================================================
+       STATS BAND  (Batch 3)
+    ============================================================ */
+    .stats-band { background:var(--forest); padding:72px 0; position:relative; overflow:hidden; }
+    .stats-band::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(196,154,74,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,154,74,.06) 1px,transparent 1px); background-size:52px 52px; pointer-events:none; }
+    .stats-band::after  { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:900px; height:2px; background:linear-gradient(90deg,transparent 0%,rgba(196,154,74,.5) 30%,var(--gold) 50%,rgba(196,154,74,.5) 70%,transparent 100%); }
+    .stats-inner { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+    .stat-item { padding:8px 40px; text-align:center; position:relative; }
+    .stat-item+.stat-item::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); height:52px; width:1px; background:rgba(196,154,74,.2); }
+    .stat-number { font-family:var(--serif); font-size:clamp(3rem,5vw,4.4rem); font-weight:600; color:var(--gold); line-height:1; margin-bottom:10px; letter-spacing:-.02em; display:block; }
+    .stat-item:hover .stat-number { transform:scale(1.04); transition:transform .2s; }
+    .stat-label  { font-size:.82rem; font-weight:400; color:rgba(247,244,239,.5); letter-spacing:.04em; line-height:1.5; }
+    .stat-icon   { display:block; font-size:1.1rem; margin-bottom:10px; opacity:.55; }
+
+    /* ============================================================
+       WHY TRUST US  (Batch 3)
+    ============================================================ */
+    .trust-section { padding:112px 0; background:var(--white); position:relative; overflow:hidden; }
+    .trust-section::after { content:''; position:absolute; bottom:-60px; right:-60px; width:320px; height:320px; border-radius:50%; border:1px solid rgba(196,154,74,.08); pointer-events:none; }
+    .trust-head { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:80px; }
+    .trust-intro { font-size:1.05rem; font-weight:300; color:var(--ink-mid); line-height:1.82; max-width:440px; }
+    .trust-intro strong { font-weight:600; color:var(--forest); }
+    .pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; position:relative; z-index:1; }
+    .pillar { background:var(--cream); border-radius:16px; padding:40px 36px 36px; position:relative; overflow:hidden; border:1px solid transparent; transition:border-color .3s, box-shadow .3s, transform .3s; }
+    .pillar:hover { border-color:rgba(196,154,74,.3); box-shadow:0 16px 48px rgba(12,36,22,.09); transform:translateY(-4px); }
+    .pillar-ghost { position:absolute; bottom:-12px; right:16px; font-family:var(--serif); font-size:7rem; font-weight:700; color:rgba(12,36,22,.05); line-height:1; pointer-events:none; user-select:none; letter-spacing:-.04em; }
+    .pillar-icon { width:52px; height:52px; border-radius:12px; background:var(--gold-pale); display:flex; align-items:center; justify-content:center; margin-bottom:24px; position:relative; z-index:1; transition:background .3s; }
+    .pillar:hover .pillar-icon { background:var(--gold-light); }
+    .pillar-icon svg { color:var(--gold); }
+    .pillar-title { font-family:var(--serif); font-size:1.5rem; font-weight:600; color:var(--forest); line-height:1.2; margin-bottom:14px; position:relative; z-index:1; }
+    .pillar-body  { font-size:.92rem; font-weight:300; color:var(--ink-mid); line-height:1.82; position:relative; z-index:1; margin-bottom:26px; }
+    .pillar-proofs { list-style:none; display:flex; flex-direction:column; gap:8px; position:relative; z-index:1; }
+    .pillar-proofs li { display:flex; align-items:flex-start; gap:9px; font-size:.8rem; color:var(--ink-mid); line-height:1.5; }
+    .pillar-proofs li::before { content:''; width:14px; height:14px; border-radius:50%; background:var(--gold-pale); border:1.5px solid var(--gold); flex-shrink:0; margin-top:1px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%23c49a4a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:center; background-size:8px; }
+    .trust-bottom { margin-top:72px; padding-top:48px; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+    .trust-micro { display:flex; align-items:flex-start; gap:14px; }
+    .trust-micro-icon { width:36px; height:36px; border-radius:8px; background:var(--cream-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--forest); }
+    .trust-micro-label { font-size:.78rem; font-weight:600; color:var(--forest); margin-bottom:3px; }
+    .trust-micro-sub   { font-size:.74rem; color:var(--ink-light); line-height:1.5; }
+
+    /* ============================================================
+       PRODUCT GRID  (Batch 4)
+    ============================================================ */
+    .products-section { padding:108px 0 120px; background:var(--cream); }
+    .prod-header { display:grid; grid-template-columns:1fr auto; align-items:flex-end; gap:28px; margin-bottom:44px; }
+    .search-wrap { position:relative; flex-shrink:0; }
+    .search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--ink-light); pointer-events:none; display:flex; }
+    .search-input { width:280px; padding:12px 16px 12px 42px; border:1px solid var(--border); border-radius:30px; background:var(--white); font-family:var(--sans); font-size:.87rem; color:var(--ink); outline:none; transition:border-color .2s, box-shadow .2s; }
+    .search-input::placeholder { color:var(--ink-light); }
+    .search-input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,154,74,.12); }
+    .search-clear { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--ink-light); cursor:pointer; display:none; padding:0; line-height:1; }
+    .search-clear.show { display:flex; }
+    .search-clear:hover { color:var(--forest); }
+    .filter-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:44px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    .ftab { padding:8px 18px; border-radius:30px; border:1px solid var(--border); background:var(--white); font-family:var(--sans); font-size:.8rem; font-weight:500; color:var(--ink-mid); cursor:pointer; transition:all .2s; white-space:nowrap; }
+    .ftab:hover { border-color:var(--gold); color:var(--forest); }
+    .ftab.active { background:var(--forest); border-color:var(--forest); color:var(--cream); }
+    .result-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; min-height:24px; }
+    .result-count { font-size:.82rem; color:var(--ink-light); }
+    .result-count strong { color:var(--forest); font-weight:600; }
+    .sort-select { font-family:var(--sans); font-size:.8rem; color:var(--ink-mid); border:1px solid var(--border); border-radius:8px; padding:6px 12px; background:var(--white); outline:none; cursor:pointer; }
+    .sort-select:focus { border-color:var(--gold); }
+    .prod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .pcard { background:var(--white); border-radius:16px; overflow:hidden; border:1px solid rgba(221,216,204,.5); box-shadow:0 2px 12px rgba(12,36,22,.05); transition:transform .28s, box-shadow .28s, border-color .28s; display:flex; flex-direction:column; position:relative; }
+    .pcard:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(12,36,22,.11); border-color:rgba(196,154,74,.3); }
+    .pcard-visual { height:180px; position:relative; display:flex; align-items:center; justify-content:center; font-size:4rem; overflow:hidden; flex-shrink:0; }
+    .bg-energy    { background:linear-gradient(135deg,#fef3e2,#fde9be); }
+    .bg-immunity  { background:linear-gradient(135deg,#e8f4f0,#c8e9dd); }
+    .bg-sleep     { background:linear-gradient(135deg,#ece8f4,#d8d0ec); }
+    .bg-gut       { background:linear-gradient(135deg,#fdf0e8,#f8dfc8); }
+    .bg-heart     { background:linear-gradient(135deg,#fce8e8,#f8d0d0); }
+    .bg-weight    { background:linear-gradient(135deg,#e8f4e8,#c8e8c8); }
+    .bg-vitamins  { background:linear-gradient(135deg,#fef9e2,#fdf0b8); }
+    .bg-adaptogens{ background:linear-gradient(135deg,#e8f0e8,#c8dcc8); }
+    .bg-longevity { background:linear-gradient(135deg,#e8eef8,#c8d8f0); }
+    .pcard-badge { position:absolute; top:12px; left:12px; padding:4px 10px; border-radius:5px; font-size:.65rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; z-index:2; }
+    .badge-editor { background:var(--gold);   color:var(--white); }
+    .badge-top    { background:var(--forest); color:var(--cream); }
+    .badge-new    { background:#2d9b6a;       color:var(--white); }
+    .pcard-score  { position:absolute; top:12px; right:12px; background:rgba(12,36,22,.82); color:var(--gold); border-radius:8px; padding:5px 9px; font-size:.72rem; font-weight:700; backdrop-filter:blur(4px); }
+    .pcard-body   { padding:20px 22px 22px; flex:1; display:flex; flex-direction:column; }
+    .pcard-cat    { font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--light-green); margin-bottom:6px; }
+    .pcard-name   { font-family:var(--serif); font-size:1.15rem; font-weight:600; color:var(--forest); line-height:1.25; margin-bottom:10px; }
+    .pcard-rating { display:flex; align-items:center; gap:7px; margin-bottom:12px; }
+    .stars { display:flex; gap:1px; font-size:.78rem; }
+    .star-full  { color:var(--gold); }
+    .star-half  { color:var(--gold); opacity:.55; }
+    .star-empty { color:var(--cream-dark); }
+    .rating-val { font-size:.8rem; font-weight:600; color:var(--forest); }
+    .rating-ct  { font-size:.75rem; color:var(--ink-light); }
+    .pcard-desc { font-size:.855rem; font-weight:300; color:var(--ink-mid); line-height:1.7; flex:1; margin-bottom:20px; }
+    .pcard-ctas { display:flex; gap:8px; }
+    .btn-review { flex:1; padding:10px; background:var(--forest); color:var(--cream); border:none; border-radius:7px; font-family:var(--sans); font-size:.8rem; font-weight:600; letter-spacing:.03em; cursor:pointer; transition:background .2s, transform .15s; }
+    .btn-review:hover { background:var(--mid-green); transform:translateY(-1px); }
+    .btn-price { padding:10px 14px; background:transparent; color:var(--ink-mid); border:1px solid var(--border); border-radius:7px; font-family:var(--sans); font-size:.78rem; font-weight:500; cursor:pointer; transition:all .2s; white-space:nowrap; display:flex; align-items:center; gap:5px; }
+    .btn-price:hover { border-color:var(--gold); color:var(--gold); }
+    .empty-state { grid-column:1/-1; text-align:center; padding:80px 20px; display:none; }
+    .empty-state.show { display:block; }
+    .empty-icon  { font-size:3rem; margin-bottom:16px; opacity:.4; }
+    .empty-title { font-family:var(--serif); font-size:1.6rem; color:var(--forest); margin-bottom:8px; }
+    .empty-sub   { font-size:.9rem; color:var(--ink-light); }
+    .load-more-wrap { text-align:center; margin-top:52px; }
+    .btn-load-more { display:inline-flex; align-items:center; gap:9px; padding:14px 34px; background:transparent; color:var(--forest); border:2px solid rgba(12,36,22,.22); border-radius:7px; font-family:var(--sans); font-size:.88rem; font-weight:600; cursor:pointer; transition:all .22s; }
+    .btn-load-more:hover { border-color:var(--forest); background:var(--forest); color:var(--cream); transform:translateY(-2px); }
+    .btn-load-more.hidden { display:none; }
+    .pcard.entering { animation:cardIn .4s ease forwards; }
+
+    /* ============================================================
+       FEATURED DEEP DIVE  (Batch 5)
+    ============================================================ */
+    .deep-dive { padding:112px 0; background:var(--white); position:relative; overflow:hidden; }
+    .deep-dive::after { content:''; position:absolute; bottom:-120px; right:-120px; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle,rgba(196,154,74,.07) 0%,transparent 70%); pointer-events:none; }
+    .dive-grid { display:grid; grid-template-columns:1fr 1fr; gap:88px; align-items:center; position:relative; z-index:1; }
+    .dive-visual { position:relative; }
+    .dive-img { border-radius:20px; height:520px; background:linear-gradient(145deg,var(--mid-green) 0%,var(--forest) 100%); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .dive-img::before { content:''; position:absolute; inset:-40px; background-image:radial-gradient(circle at 50% 50%,transparent 30%,rgba(196,154,74,.06) 31%,transparent 32%),radial-gradient(circle at 50% 50%,transparent 50%,rgba(196,154,74,.05) 51%,transparent 52%),radial-gradient(circle at 50% 50%,transparent 70%,rgba(196,154,74,.04) 71%,transparent 72%); pointer-events:none; }
+    .dive-img::after { content:''; position:absolute; bottom:0; left:0; right:0; height:55%; background:linear-gradient(to top,rgba(6,14,8,.7) 0%,transparent 100%); }
+    .dive-emoji { font-size:7rem; position:relative; z-index:1; filter:drop-shadow(0 8px 24px rgba(0,0,0,.3)); animation:float 5s ease-in-out infinite; }
+    .dive-img-caption { position:absolute; bottom:22px; left:22px; right:22px; z-index:2; }
+    .dive-img-label { font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(232,213,163,.7); }
+    .dive-img-title { font-family:var(--serif); font-size:1.1rem; font-weight:600; color:var(--cream); line-height:1.3; margin-top:4px; }
+    .dive-score-card { position:absolute; bottom:-24px; right:-24px; background:var(--gold); border-radius:16px; padding:20px 28px; text-align:center; box-shadow:0 16px 40px rgba(196,154,74,.35); z-index:3; }
+    .dive-score-n { font-family:var(--serif); font-size:3.2rem; font-weight:700; color:var(--white); line-height:1; display:block; }
+    .dive-score-l { font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.8); display:block; margin-top:4px; }
+    .dive-verified { position:absolute; top:24px; right:-18px; background:var(--white); border-radius:30px; padding:8px 16px; display:flex; align-items:center; gap:8px; box-shadow:0 4px 20px rgba(12,36,22,.12); font-size:.75rem; font-weight:600; color:var(--forest); z-index:3; white-space:nowrap; }
+    .verified-dot { width:8px; height:8px; border-radius:50%; background:#2d9b6a; flex-shrink:0; }
+    .dive-title { font-family:var(--serif); font-size:clamp(2rem,3.2vw,2.8rem); font-weight:600; color:var(--forest); line-height:1.14; letter-spacing:-.02em; margin-bottom:22px; }
+    .dive-intro { font-size:.97rem; font-weight:300; color:var(--ink-mid); line-height:1.85; margin-bottom:32px; }
+    .dive-specs { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:36px; }
+    .spec-cell  { background:var(--cream); padding:16px 20px; }
+    .spec-label { font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-light); margin-bottom:5px; }
+    .spec-value { font-size:.92rem; font-weight:600; color:var(--forest); line-height:1.3; }
+    .spec-value.green { color:var(--light-green); }
+    .spec-value.gold  { color:var(--gold); }
+    .dive-bars { display:flex; flex-direction:column; gap:14px; margin-bottom:36px; }
+    .bar-row   { display:flex; align-items:center; gap:12px; }
+    .bar-label { font-size:.8rem; color:var(--ink-mid); width:120px; flex-shrink:0; }
+    .bar-track { flex:1; height:6px; background:var(--cream-dark); border-radius:6px; overflow:hidden; }
+    .bar-fill  { height:100%; border-radius:6px; background:var(--gold); width:0; transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+    .bar-fill.green { background:var(--light-green); }
+    .bar-val   { font-size:.8rem; font-weight:600; color:var(--forest); width:32px; text-align:right; flex-shrink:0; }
+    .dive-ctas { display:flex; gap:14px; flex-wrap:wrap; }
+    .dive-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    .dtab { padding:10px 20px; font-size:.82rem; font-weight:500; color:var(--ink-light); cursor:pointer; border:none; background:none; font-family:var(--sans); border-bottom:2px solid transparent; margin-bottom:-1px; transition:color .2s, border-color .2s; }
+    .dtab.active { color:var(--forest); border-bottom-color:var(--gold); }
+    .dtab:hover  { color:var(--forest); }
+    .tab-panel  { display:none; }
+    .tab-panel.active { display:block; }
+
+    /* ============================================================
+       TESTIMONIALS  (Batch 5)
+    ============================================================ */
+    .testimonials { padding:112px 0; background:var(--cream); position:relative; overflow:hidden; }
+    .testimonials::before { content:'\201C'; position:absolute; top:40px; left:50%; transform:translateX(-50%); font-family:var(--serif); font-size:28rem; font-weight:700; color:rgba(12,36,22,.03); line-height:1; pointer-events:none; user-select:none; }
+    .test-head { text-align:center; margin-bottom:72px; }
+    .section-sub { font-size:1rem; font-weight:300; color:var(--ink-mid); line-height:1.75; max-width:520px; margin:14px auto 0; }
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative; z-index:1; }
+    .tcard { background:var(--white); border-radius:16px; padding:36px 32px 32px; border:1px solid rgba(221,216,204,.5); box-shadow:0 2px 16px rgba(12,36,22,.05); position:relative; transition:transform .3s, box-shadow .3s, border-color .3s; }
+    .tcard:hover { transform:translateY(-4px); box-shadow:0 14px 40px rgba(12,36,22,.09); border-color:rgba(196,154,74,.25); }
+    .tcard.featured { border-color:rgba(196,154,74,.3); background:linear-gradient(160deg,var(--white) 80%,var(--gold-pale) 100%); }
+    .tcard-quote    { font-family:var(--serif); font-size:5rem; line-height:.4; color:var(--gold-light); margin-bottom:24px; display:block; }
+    .tcard-stars    { position:absolute; top:28px; right:28px; display:flex; gap:2px; font-size:.75rem; color:var(--gold); }
+    .tcard-verified { position:absolute; top:28px; left:32px; font-size:.62rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#2d9b6a; display:flex; align-items:center; gap:5px; }
+    .tcard-verified::before { content:''; width:6px; height:6px; border-radius:50%; background:#2d9b6a; flex-shrink:0; }
+    .tcard-text { font-size:.93rem; font-weight:300; color:var(--ink-mid); line-height:1.82; font-style:italic; margin-bottom:20px; }
+    .tcard-supplement { font-size:.7rem; font-weight:600; color:var(--light-green); background:rgba(45,107,74,.08); padding:3px 10px; border-radius:12px; display:inline-block; margin-bottom:20px; }
+    .tcard-author { display:flex; align-items:center; gap:12px; padding-top:20px; border-top:1px solid var(--border); }
+    .tcard-avatar { width:44px; height:44px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.88rem; color:var(--cream); }
+    .av-1{background:linear-gradient(135deg,#1a4530,#0c2416)} .av-2{background:linear-gradient(135deg,#c49a4a,#a07838)} .av-3{background:linear-gradient(135deg,#2d6b4a,#1a4530)} .av-4{background:linear-gradient(135deg,#4a3020,#2c1c10)} .av-5{background:linear-gradient(135deg,#1a3050,#0c1e38)} .av-6{background:linear-gradient(135deg,#4a1a30,#2c0c1c)}
+    .tcard-name { font-weight:600; font-size:.9rem; color:var(--forest); margin-bottom:2px; }
+    .tcard-role { font-size:.76rem; color:var(--ink-light); line-height:1.4; }
+    .trust-bar { margin-top:72px; background:var(--forest); border-radius:20px; padding:40px 52px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; position:relative; z-index:1; overflow:hidden; }
+    .trust-bar::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:600px; height:1px; background:linear-gradient(90deg,transparent,rgba(196,154,74,.4),transparent); }
+    .trust-bar-stat { text-align:center; flex:1; min-width:140px; }
+    .trust-bar-n { font-family:var(--serif); font-size:2.6rem; font-weight:600; color:var(--gold); line-height:1; display:block; margin-bottom:6px; }
+    .trust-bar-l { font-size:.78rem; color:rgba(247,244,239,.5); letter-spacing:.03em; line-height:1.45; }
+    .trust-bar-divider { width:1px; height:44px; background:rgba(196,154,74,.2); flex-shrink:0; }
+
+    /* ============================================================
+       NEWSLETTER CTA  (Batch 6)
+    ============================================================ */
+    .nl-cta { padding:120px 0; background:var(--forest); position:relative; overflow:hidden; }
+    .nl-cta::before { content:''; position:absolute; width:800px; height:800px; border-radius:50%; border:1px solid rgba(196,154,74,.1); top:50%; left:-320px; transform:translateY(-50%); pointer-events:none; }
+    .nl-cta::after  { content:''; position:absolute; width:560px; height:560px; border-radius:50%; border:1px solid rgba(196,154,74,.08); top:50%; right:-200px; transform:translateY(-50%); pointer-events:none; }
+    .nl-grid-bg { position:absolute; inset:0; background-image:linear-gradient(rgba(196,154,74,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(196,154,74,.04) 1px,transparent 1px); background-size:60px 60px; pointer-events:none; }
+    .nl-top-line { position:absolute; top:0; left:50%; transform:translateX(-50%); width:700px; height:1px; background:linear-gradient(90deg,transparent,rgba(196,154,74,.5),rgba(196,154,74,.8),rgba(196,154,74,.5),transparent); }
+    .nl-inner { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .nl-tag { display:inline-flex; align-items:center; gap:8px; font-size:.7rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-light); margin-bottom:18px; }
+    .nl-tag-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 2.2s ease infinite; }
+    .nl-title { font-family:var(--serif); font-size:clamp(2.4rem,4vw,3.6rem); font-weight:600; line-height:1.06; letter-spacing:-.02em; color:var(--cream); margin-bottom:20px; }
+    .nl-title em { font-style:italic; font-weight:300; color:var(--gold-light); }
+    .nl-sub { font-size:.97rem; font-weight:300; color:rgba(247,244,239,.6); line-height:1.8; max-width:400px; }
+    .nl-perks { list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:28px; }
+    .nl-perks li { display:flex; align-items:center; gap:10px; font-size:.85rem; color:rgba(247,244,239,.55); }
+    .nl-perks li::before { content:''; width:16px; height:16px; border-radius:50%; background:rgba(196,154,74,.15); border:1px solid rgba(196,154,74,.3); flex-shrink:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%23c49a4a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:center; background-size:8px; }
+    .nl-card { background:rgba(247,244,239,.06); border:1px solid rgba(196,154,74,.18); border-radius:20px; padding:44px 40px; backdrop-filter:blur(8px); }
+    .nl-card-head { font-family:var(--serif); font-size:1.5rem; font-weight:600; color:var(--cream); margin-bottom:8px; }
+    .nl-card-sub  { font-size:.83rem; color:rgba(247,244,239,.45); margin-bottom:28px; line-height:1.55; }
+    .nl-form { display:flex; flex-direction:column; gap:12px; }
+    .nl-input-wrap { position:relative; }
+    .nl-input-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:rgba(247,244,239,.28); display:flex; pointer-events:none; }
+    .nl-input { width:100%; padding:13px 16px 13px 42px; background:rgba(247,244,239,.07); border:1px solid rgba(196,154,74,.2); border-radius:8px; font-family:var(--sans); font-size:.88rem; color:var(--cream); outline:none; transition:border-color .2s, background .2s, box-shadow .2s; }
+    .nl-input::placeholder { color:rgba(247,244,239,.28); }
+    .nl-input:focus { border-color:var(--gold); background:rgba(247,244,239,.1); box-shadow:0 0 0 3px rgba(196,154,74,.12); }
+    .nl-interests { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .nl-check { display:none; }
+    .nl-check-label { padding:5px 13px; border-radius:20px; border:1px solid rgba(196,154,74,.2); font-size:.75rem; font-weight:500; color:rgba(247,244,239,.45); cursor:pointer; transition:all .2s; user-select:none; }
+    .nl-check:checked+.nl-check-label { background:rgba(196,154,74,.18); border-color:var(--gold); color:var(--gold-light); }
+    .nl-check-label:hover { border-color:rgba(196,154,74,.45); color:rgba(247,244,239,.7); }
+    .nl-interests-label { font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,244,239,.3); margin-top:4px; display:block; }
+    .nl-submit { width:100%; padding:14px; background:var(--gold); color:var(--white); border:none; border-radius:8px; font-family:var(--sans); font-size:.9rem; font-weight:600; letter-spacing:.04em; cursor:pointer; transition:background .2s, transform .2s, box-shadow .2s; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:4px; }
+    .nl-submit:hover { background:#b08840; transform:translateY(-1px); box-shadow:0 8px 24px rgba(196,154,74,.3); }
+    .nl-legal { font-size:.72rem; color:rgba(247,244,239,.25); text-align:center; margin-top:14px; line-height:1.6; }
+    .nl-proof { display:flex; align-items:center; gap:10px; margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid rgba(196,154,74,.12); }
+    .nl-proof-avatars { display:flex; }
+    .nl-proof-av { width:28px; height:28px; border-radius:50%; border:2px solid rgba(12,36,22,.8); display:flex; align-items:center; justify-content:center; font-size:.6rem; font-weight:700; color:var(--cream); margin-left:-8px; flex-shrink:0; }
+    .nl-proof-avatars .nl-proof-av:first-child { margin-left:0; }
+    .nl-proof-text { font-size:.78rem; color:rgba(247,244,239,.45); line-height:1.5; }
+    .nl-proof-text strong { color:rgba(247,244,239,.75); font-weight:600; }
+
+    /* ============================================================
+       FOOTER  (Batch 6)
+    ============================================================ */
+    footer { background:var(--near-black); padding:80px 0 0; color:rgba(247,244,239,.55); }
+    .ft-main { display:grid; grid-template-columns:2.2fr 1fr 1fr 1.4fr; gap:52px; padding-bottom:56px; border-bottom:1px solid rgba(247,244,239,.06); }
+    .ft-logo { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+    .ft-logo-mark { width:34px; height:34px; flex-shrink:0; }
+    .ft-logo-text { font-family:var(--serif); font-size:1rem; font-weight:600; color:var(--cream); line-height:1.2; }
+    .ft-logo-text span { display:block; font-family:var(--sans); font-size:.58rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-top:2px; }
+    .ft-tagline  { font-size:.86rem; font-weight:300; color:rgba(247,244,239,.4); line-height:1.75; margin-bottom:26px; max-width:290px; }
+    .ft-socials  { display:flex; gap:10px; }
+    .ft-soc { width:38px; height:38px; border-radius:9px; border:1px solid rgba(247,244,239,.08); display:flex; align-items:center; justify-content:center; color:rgba(247,244,239,.35); transition:all .22s; }
+    .ft-soc:hover { border-color:var(--gold); color:var(--gold); background:rgba(196,154,74,.08); transform:translateY(-2px); }
+    .ft-col-head { font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cream); margin-bottom:20px; }
+    .ft-links a  { font-size:.86rem; color:rgba(247,244,239,.42); transition:color .2s, padding-left .2s; display:block; margin-bottom:12px; }
+    .ft-links a:hover { color:var(--gold); padding-left:4px; }
+    .ft-nl-head  { font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cream); margin-bottom:10px; }
+    .ft-nl-sub   { font-size:.82rem; color:rgba(247,244,239,.38); line-height:1.6; margin-bottom:18px; }
+    .ft-nl-form  { display:flex; flex-direction:column; gap:9px; }
+    .ft-nl-input { padding:10px 14px; background:rgba(247,244,239,.05); border:1px solid rgba(247,244,239,.1); border-radius:7px; font-family:var(--sans); font-size:.84rem; color:var(--cream); outline:none; transition:border-color .2s; }
+    .ft-nl-input::placeholder { color:rgba(247,244,239,.24); }
+    .ft-nl-input:focus { border-color:var(--gold); }
+    .ft-nl-btn   { padding:10px; background:rgba(196,154,74,.9); color:var(--white); border:none; border-radius:7px; font-family:var(--sans); font-size:.82rem; font-weight:600; letter-spacing:.04em; cursor:pointer; transition:background .2s, transform .15s; }
+    .ft-nl-btn:hover { background:var(--gold); transform:translateY(-1px); }
+    .ft-nl-note  { font-size:.72rem; color:rgba(247,244,239,.22); margin-top:6px; line-height:1.5; }
+    .ft-bottom   { padding:24px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    .ft-copy     { font-size:.78rem; color:rgba(247,244,239,.22); }
+    .ft-legal    { display:flex; gap:24px; flex-wrap:wrap; }
+    .ft-legal a  { font-size:.78rem; color:rgba(247,244,239,.22); transition:color .2s; }
+    .ft-legal a:hover { color:var(--gold); }
+    .back-top    { display:inline-flex; align-items:center; gap:7px; font-size:.78rem; color:rgba(247,244,239,.28); cursor:pointer; background:none; border:none; font-family:var(--sans); transition:color .2s; }
+    .back-top:hover { color:var(--gold); }
+
+    /* Scroll FAB */
+    .scroll-fab { position:fixed; bottom:28px; right:28px; width:44px; height:44px; border-radius:50%; background:var(--forest); color:var(--cream); border:1px solid rgba(196,154,74,.25); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(12,36,22,.3); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:100; }
+    .scroll-fab.show { opacity:1; pointer-events:all; }
+    .scroll-fab:hover { transform:translateY(-2px); background:var(--mid-green); }
+
+    /* Toast */
+    .toast { position:fixed; bottom:44px; left:50%; transform:translateX(-50%) translateY(10px); background:var(--forest); color:var(--cream); padding:10px 24px; border-radius:30px; font-size:.85rem; font-weight:500; font-family:var(--sans); box-shadow:0 4px 20px rgba(12,36,22,.25); z-index:9999; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; white-space:nowrap; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media(max-width:1024px){
+      .hero-inner      { grid-template-columns:1fr; gap:48px; }
+      .hero-cards      { display:none; }
+      .trust-head      { grid-template-columns:1fr; gap:28px; }
+      .pillars         { grid-template-columns:1fr 1fr; }
+      .trust-bottom    { grid-template-columns:1fr 1fr; }
+      .prod-grid       { grid-template-columns:repeat(2,1fr); }
+      .dive-grid       { grid-template-columns:1fr; gap:60px; }
+      .dive-img        { height:380px; }
+      .test-grid       { grid-template-columns:1fr 1fr; }
+      .nl-inner        { grid-template-columns:1fr; gap:52px; }
+      .ft-main         { grid-template-columns:1fr 1fr; gap:36px; }
+    }
+    @media(max-width:860px){
+      .nav-links { display:none; }
+      .nav-socials { display:none; }
+      .nav-cta { display:none; }
+      .hamburger { display:flex; }
+      .stats-inner { grid-template-columns:1fr 1fr; }
+      .stat-item+.stat-item::before { display:none; }
+    }
+    @media(max-width:720px){
+      .pillars       { grid-template-columns:1fr; }
+      .prod-header   { grid-template-columns:1fr; gap:16px; }
+      .search-input  { width:100%; }
+      .prod-grid     { grid-template-columns:1fr; }
+      .test-grid     { grid-template-columns:1fr; }
+      .trust-bar     { padding:32px 28px; }
+      .nl-card       { padding:32px 24px; }
+      .ft-main       { grid-template-columns:1fr; gap:32px; }
+      .ft-bottom     { flex-direction:column; align-items:flex-start; }
+      .container     { padding:0 20px; }
+    }
+    @media(max-width:540px){
+      .hero-ctas     { flex-direction:column; align-items:flex-start; }
+      .trust-bottom  { grid-template-columns:1fr; }
+      .dive-ctas     { flex-direction:column; }
+      .dive-specs    { grid-template-columns:1fr; }
+      .trust-bar     { flex-direction:column; gap:24px; }
+      .trust-bar-divider { width:44px; height:1px; }
+      .stats-inner   { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<header class="nav" id="nav" role="banner">
+  <div class="nav-inner">
+
+    <!--
+      LOGO SLOT — swap with your image by replacing this <a class="logo"> block:
+        <a href="/" style="display:flex;align-items:center;margin-right:auto;">
+          <img src="your-logo.png" alt="Better Living Reviews" height="42">
+        </a>
+    -->
+    <a href="#" class="logo" aria-label="Better Living Reviews home">
+      <svg class="logo-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <circle cx="19" cy="19" r="18.25" stroke="#c49a4a" stroke-width=".5" opacity=".35"/>
+        <circle cx="19" cy="19" r="18" fill="#0c2416"/>
+        <path d="M19 6.5c-5 0-10 4.5-10 10.8C9 24.5 19 33 19 33S29 24.5 29 17.3C29 11 24 6.5 19 6.5z" fill="#c49a4a" opacity=".9"/>
+        <path d="M19 10.5c-1.4 0-2.7.7-3.6 1.8L19 16.5l3.6-4.2A5 5 0 0 0 19 10.5z" fill="#0c2416" opacity=".45"/>
+        <line x1="19" y1="13" x2="19" y2="29" stroke="#0c2416" stroke-width=".8" opacity=".3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="logo-wordmark-main">Better Living Reviews</span>
+        <span class="logo-wordmark-sub">Expert Supplement Analysis</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#products">Reviews</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#featured">Deep Dives</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+
+    <div class="nav-socials" aria-label="Social links">
+      <!-- PINTEREST: replace href with your URL -->
+      <a class="soc-btn" href="https://pinterest.com/betterlivingreviews" target="_blank" rel="noopener" aria-label="Pinterest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.08 3.16 9.44 7.63 11.2-.1-.93-.2-2.36.04-3.38.22-.93 1.44-6.1 1.44-6.1s-.37-.73-.37-1.82c0-1.7.99-2.97 2.22-2.97 1.04 0 1.55.78 1.55 1.72 0 1.05-.67 2.62-1.02 4.07-.29 1.22.6 2.2 1.79 2.2 2.14 0 3.79-2.26 3.79-5.52 0-2.89-2.08-4.9-5.05-4.9-3.44 0-5.46 2.58-5.46 5.25 0 1.04.4 2.16.9 2.77a.36.36 0 0 1 .08.34l-.34 1.38c-.05.22-.17.27-.4.16-1.5-.7-2.44-2.9-2.44-4.67 0-3.8 2.76-7.29 7.96-7.29 4.18 0 7.42 2.98 7.42 6.96 0 4.15-2.62 7.49-6.26 7.49-1.22 0-2.37-.64-2.77-1.39l-.75 2.87c-.27 1.04-1 2.36-1.5 3.16C9.58 23.8 10.77 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/></svg>
+      </a>
+      <!-- FACEBOOK: replace href with your URL -->
+      <a class="soc-btn" href="https://facebook.com/betterlivingreviews" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.44 18.63 0 12 0S0 5.44 0 12.07c0 6 4.39 10.97 10.13 11.87v-8.4H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.54-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.52c-1.5 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.4C19.61 23.04 24 18.07 24 12.07z"/></svg>
+      </a>
+      <!-- GITHUB: replace href with your URL -->
+      <a class="soc-btn" href="https://github.com/betterlivingreviews" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 6.8c1.02.005 2.05.14 3.01.4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.82.58C20.57 21.8 24 17.31 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </div>
+
+    <a class="nav-cta" href="#newsletter">Free Newsletter <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+
+    <button class="hamburger" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mob-drawer" role="dialog" aria-modal="true" aria-label="Navigation">
+  <nav aria-label="Mobile navigation">
+    <a href="#products"  onclick="closeMob()">Reviews</a>
+    <a href="#products"  onclick="closeMob()">Products</a>
+    <a href="#about"     onclick="closeMob()">About</a>
+    <a href="#featured"  onclick="closeMob()">Deep Dives</a>
+    <a href="#newsletter"onclick="closeMob()">Newsletter</a>
+  </nav>
+  <div class="mob-divider"></div>
+  <div class="mob-socials">
+    <a href="https://pinterest.com/betterlivingreviews" target="_blank" rel="noopener">Pinterest</a>
+    <a href="https://facebook.com/betterlivingreviews"  target="_blank" rel="noopener">Facebook</a>
+    <a href="https://github.com/betterlivingreviews"    target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="hero" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <svg class="hero-botanical" viewBox="0 0 340 480" fill="none" aria-hidden="true">
+    <path d="M170 480 C170 380 175 280 165 180 C158 100 140 60 155 20" stroke="#0c2416" stroke-width="2" stroke-linecap="round"/>
+    <path d="M165 180 C120 150 80 130 50 90 C90 105 130 130 163 160" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+    <path d="M162 280 C110 255 70 230 40 190 C82 210 122 245 160 270" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+    <path d="M167 370 C128 350 95 335 70 310 C105 325 140 348 165 368" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+    <path d="M166 130 C206 110 238 90 265 52 C232 70 200 100 168 122" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+    <path d="M163 225 C205 200 240 182 272 148 C238 165 204 192 165 215" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+    <path d="M164 320 C202 298 236 278 260 248 C228 266 196 290 165 312" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+    <ellipse cx="155" cy="18" rx="9" ry="14" stroke="#0c2416" stroke-width="1.5" fill="none"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 class="hero-h1">Science-Backed<br>Supplement Reviews<br><em>You Can Trust</em></h1>
+      <p class="hero-sub">Honest, expert-led analysis of vitamins, minerals, adaptogens, and more — for everyone, everywhere. We do the research so you can make confident health decisions.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">Explore Reviews <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#featured"  class="btn-ghost">Featured Deep Dive</a>
+      </div>
+      <div class="trust-strip">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="trust-stars" aria-label="5 star rating">★★★★★</div>
+          <div class="trust-text">Rated 4.9 / 5<br>across 12,000 online reviews</div>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-badge"><span class="trust-badge-dot" aria-hidden="true"></span>Trusted by 200,000+ Visitors</div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-badge"><span class="trust-badge-dot" aria-hidden="true"></span>100% independent · No bias, ever</div>
+      </div>
+    </div>
+    <div class="hero-cards" aria-label="Featured supplement reviews">
+      <article class="hcard hcard-wide">
+        <div class="hcard-eyebrow">⭑ Editor's Pick — This Month</div>
+        <div class="hcard-name">Magnesium Glycinate 400mg</div>
+        <p class="hcard-desc">Superior absorption form for deeper sleep, muscle recovery, and cortisol regulation. Our most-reviewed supplement.</p>
+        <div class="hcard-meta"><div class="mini-stars" aria-label="4.9 stars">★★★★★</div><span class="hcard-rating-text">4.9 · 1,247 online reviews</span></div>
+        <span class="hcard-pill pill-green">Sleep &amp; Recovery</span>
+      </article>
+      <article class="hcard">
+        <div class="score-badge"><span class="score-n">9.4</span><span class="score-l">score</span></div>
+        <div class="hcard-eyebrow">Top Rated</div>
+        <div class="hcard-name">Vitamin D3 + K2</div>
+        <div class="hcard-meta"><div class="mini-stars">★★★★<span class="dim">★</span></div><span class="hcard-rating-text">4.8</span></div>
+        <span class="hcard-pill pill-gold">Heart Health</span>
+      </article>
+      <article class="hcard">
+        <div class="score-badge"><span class="score-n">9.1</span><span class="score-l">score</span></div>
+        <div class="hcard-eyebrow">Rising Star</div>
+        <div class="hcard-name">Lion's Mane Extract</div>
+        <div class="hcard-meta"><div class="mini-stars">★★★★<span class="dim">★</span></div><span class="hcard-rating-text">4.6</span></div>
+        <span class="hcard-pill pill-green">Energy &amp; Focus</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STATS BAND
+============================================================ -->
+<section class="stats-band" aria-label="Statistics">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item reveal"><span class="stat-icon" aria-hidden="true">✦</span><span class="stat-number" data-target="500" data-suffix="+">0</span><span class="stat-label">Expert Reviews Published</span></div>
+      <div class="stat-item reveal" style="transition-delay:.1s"><span class="stat-icon" aria-hidden="true">✦</span><span class="stat-number" data-target="80" data-suffix="+">0</span><span class="stat-label">Brands Independently Tested</span></div>
+      <div class="stat-item reveal" style="transition-delay:.2s"><span class="stat-icon" aria-hidden="true">✦</span><span class="stat-number" data-target="200" data-suffix="K+">0</span><span class="stat-label">Monthly Visitors Worldwide</span></div>
+      <div class="stat-item reveal" style="transition-delay:.3s"><span class="stat-icon" aria-hidden="true">✦</span><span class="stat-number" data-target="12" data-suffix="K+">0</span><span class="stat-label">Online Reviews from the Community</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY TRUST US
+============================================================ -->
+<section class="trust-section" id="about" aria-labelledby="trust-h">
+  <div class="container">
+    <div class="trust-head">
+      <div class="reveal"><span class="tag">Why Trust Us</span><div class="gold-rule"></div><h2 class="section-title" id="trust-h">Our Commitment<br>to You</h2></div>
+      <div class="reveal" style="transition-delay:.15s"><p class="trust-intro">We built Better Living Reviews because we were tired of supplement content driven by commissions and brand deals. Every review here starts with one question: <strong>what does the science actually say?</strong></p></div>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <div class="pillar-ghost" aria-hidden="true">01</div>
+        <div class="pillar-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div>
+        <h3 class="pillar-title">Rigorous<br>Expert Analysis</h3>
+        <p class="pillar-body">Every review is anchored in peer-reviewed research. We break down ingredients, bioavailability, dosing, and clinical evidence — never marketing claims.</p>
+        <ul class="pillar-proofs"><li>Every claim linked to a clinical source</li><li>Ingredients assessed at real therapeutic doses</li><li>Bioavailability and absorption form evaluated</li></ul>
+      </article>
+      <article class="pillar reveal" style="transition-delay:.15s">
+        <div class="pillar-ghost" aria-hidden="true">02</div>
+        <div class="pillar-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="pillar-title">Fully<br>Independent</h3>
+        <p class="pillar-body">No brand partnerships. No affiliate pressure on our scores. Ratings are determined purely by evidence and real-world performance — full stop.</p>
+        <ul class="pillar-proofs"><li>Zero brand deals influencing any score</li><li>Products purchased, not gifted or seeded</li><li>Editorial decisions made by our team alone</li></ul>
+      </article>
+      <article class="pillar reveal" style="transition-delay:.3s">
+        <div class="pillar-ghost" aria-hidden="true">03</div>
+        <div class="pillar-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3 class="pillar-title">Global<br>Community</h3>
+        <p class="pillar-body">No geo-political restrictions. Our content is for everyone, everywhere — with 12,000+ verified online reviews from visitors across every continent.</p>
+        <ul class="pillar-proofs"><li>Available in every country, no restrictions</li><li>12,000+ verified community online reviews</li><li>Perspectives from visitors across all continents</li></ul>
+      </article>
+    </div>
+    <div class="trust-bottom">
+      <div class="trust-micro reveal"><div class="trust-micro-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="trust-micro-label">No Conflicts of Interest</div><div class="trust-micro-sub">Our scores are never for sale</div></div></div>
+      <div class="trust-micro reveal" style="transition-delay:.1s"><div class="trust-micro-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div><div><div class="trust-micro-label">Verified Online Reviews</div><div class="trust-micro-sub">Every community review is checked</div></div></div>
+      <div class="trust-micro reveal" style="transition-delay:.2s"><div class="trust-micro-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="trust-micro-label">Expert-Led Methodology</div><div class="trust-micro-sub">Built on peer-reviewed science</div></div></div>
+      <div class="trust-micro reveal" style="transition-delay:.3s"><div class="trust-micro-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div><div class="trust-micro-label">Open to Everyone</div><div class="trust-micro-sub">No geo-political restrictions, ever</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PRODUCT REVIEW GRID
+============================================================ -->
+<section class="products-section" id="products" aria-labelledby="prod-h">
+  <div class="container">
+    <div class="prod-header">
+      <div class="reveal"><span class="tag">Browse All Reviews</span><h2 class="section-title" id="prod-h">Find Your Perfect<br>Supplement</h2></div>
+      <div class="search-wrap reveal" style="transition-delay:.15s">
+        <span class="search-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+        <input class="search-input" id="search" type="search" placeholder="Search supplements…" aria-label="Search supplements" autocomplete="off"/>
+        <button class="search-clear" id="search-clear" aria-label="Clear search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="filter-row reveal" id="filters" role="group" aria-label="Filter by category">
+      <button class="ftab active" data-cat="all">All Categories</button>
+      <button class="ftab" data-cat="energy-focus">Energy &amp; Focus</button>
+      <button class="ftab" data-cat="immunity">Immunity</button>
+      <button class="ftab" data-cat="sleep">Sleep &amp; Recovery</button>
+      <button class="ftab" data-cat="gut">Gut Health</button>
+      <button class="ftab" data-cat="heart">Heart Health</button>
+      <button class="ftab" data-cat="weight">Weight Management</button>
+      <button class="ftab" data-cat="vitamins">Vitamins &amp; Minerals</button>
+      <button class="ftab" data-cat="adaptogens">Adaptogens</button>
+      <button class="ftab" data-cat="longevity">Longevity</button>
+    </div>
+    <div class="result-meta">
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <select class="sort-select" id="sort" aria-label="Sort reviews">
+        <option value="default">Sort: Featured</option>
+        <option value="rating-high">Highest Rated</option>
+        <option value="rating-low">Lowest Rated</option>
+        <option value="reviews-high">Most Reviewed</option>
+        <option value="score-high">Best Score</option>
+        <option value="name-az">Name A–Z</option>
+      </select>
+    </div>
+    <div class="prod-grid" id="grid" role="list">
+      <div class="empty-state" id="empty"><div class="empty-icon" aria-hidden="true">🔍</div><p class="empty-title">No results found</p><p class="empty-sub">Try a different keyword or browse all categories.</p></div>
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn-load-more" id="load-more" aria-label="Load more reviews">Load More Reviews <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FEATURED DEEP DIVE
+============================================================ -->
+<section class="deep-dive" id="featured" aria-labelledby="dive-h">
+  <div class="container">
+    <div class="dive-grid">
+      <div class="dive-visual reveal-left">
+        <div class="dive-img" aria-hidden="true">
+          <span class="dive-emoji">🌿</span>
+          <div class="dive-img-caption"><div class="dive-img-label">Featured Review</div><div class="dive-img-title">Ashwagandha KSM-66<br>Root Extract</div></div>
+        </div>
+        <div class="dive-verified"><span class="verified-dot" aria-hidden="true"></span>Clinically Verified · 24 Studies</div>
+        <div class="dive-score-card" aria-label="Score 9.4 out of 10"><span class="dive-score-n">9.4</span><span class="dive-score-l">out of 10</span></div>
+      </div>
+      <div class="reveal-right" style="transition-delay:.15s">
+        <span class="tag">Featured Deep Dive</span>
+        <div class="gold-rule"></div>
+        <h2 class="dive-title" id="dive-h">Ashwagandha KSM-66: The Adaptogen That Actually Delivers</h2>
+        <div class="dive-tabs" role="tablist">
+          <button class="dtab active" role="tab" aria-selected="true"  data-tab="overview" onclick="switchTab('overview')">Overview</button>
+          <button class="dtab"        role="tab" aria-selected="false" data-tab="scores"   onclick="switchTab('scores')">Scores</button>
+          <button class="dtab"        role="tab" aria-selected="false" data-tab="verdict"  onclick="switchTab('verdict')">Verdict</button>
+        </div>
+        <div class="tab-panel active" id="tab-overview">
+          <p class="dive-intro">After 12 weeks of testing, KSM-66 Ashwagandha stands as one of the most clinically substantiated adaptogens on the market. Measurable cortisol reduction within 30 days, sleep quality improvements in 78% of participants, zero serious adverse effects.</p>
+          <div class="dive-specs">
+            <div class="spec-cell"><div class="spec-label">Overall Score</div><div class="spec-value gold">9.4 / 10 — Exceptional</div></div>
+            <div class="spec-cell"><div class="spec-label">Value for Money</div><div class="spec-value green">High</div></div>
+            <div class="spec-cell"><div class="spec-label">Peer-Reviewed Studies</div><div class="spec-value">24 Clinical Studies</div></div>
+            <div class="spec-cell"><div class="spec-label">Side Effects</div><div class="spec-value green">Minimal — Well Tolerated</div></div>
+            <div class="spec-cell"><div class="spec-label">Testing Period</div><div class="spec-value">12 Weeks · 60 Participants</div></div>
+            <div class="spec-cell"><div class="spec-label">Best For</div><div class="spec-value">Stress, Sleep, Endurance</div></div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-scores">
+          <div class="dive-bars" id="bars">
+            <div class="bar-row"><span class="bar-label">Efficacy</span><div class="bar-track"><div class="bar-fill green" data-w="96"></div></div><span class="bar-val">9.6</span></div>
+            <div class="bar-row"><span class="bar-label">Ingredient Quality</span><div class="bar-track"><div class="bar-fill green" data-w="94"></div></div><span class="bar-val">9.4</span></div>
+            <div class="bar-row"><span class="bar-label">Bioavailability</span><div class="bar-track"><div class="bar-fill" data-w="90"></div></div><span class="bar-val">9.0</span></div>
+            <div class="bar-row"><span class="bar-label">Value for Money</span><div class="bar-track"><div class="bar-fill green" data-w="88"></div></div><span class="bar-val">8.8</span></div>
+            <div class="bar-row"><span class="bar-label">Tolerability</span><div class="bar-track"><div class="bar-fill green" data-w="95"></div></div><span class="bar-val">9.5</span></div>
+            <div class="bar-row"><span class="bar-label">Clinical Evidence</span><div class="bar-track"><div class="bar-fill" data-w="92"></div></div><span class="bar-val">9.2</span></div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-verdict">
+          <p class="dive-intro">KSM-66 earns its top ranking. The extraction process preserves the full-spectrum root, results are reproducible across independent studies, and tolerability is excellent. If you're evaluating adaptogens, start here.</p>
+          <p class="dive-intro" style="margin-bottom:0"><strong style="font-weight:600;color:var(--forest)">Who it's for:</strong> Anyone experiencing elevated stress, disrupted sleep, or wanting evidence-backed cortisol management. Safe for long-term use at 300–600mg daily.</p>
+        </div>
+        <br>
+        <div class="dive-ctas">
+          <a href="#" class="btn-primary">Read Full Review <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="#" class="btn-ghost">Check Best Price ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="testimonials" id="testimonials" aria-labelledby="test-h">
+  <div class="container">
+    <div class="test-head reveal">
+      <span class="tag">Real Visitors, Real Results</span>
+      <h2 class="section-title" id="test-h">What Our Community Says</h2>
+      <p class="section-sub">Thousands of health-conscious people worldwide trust Better Living Reviews to guide their supplement decisions — from Lagos to London, Toronto to Tokyo.</p>
+    </div>
+    <div class="test-grid">
+      <article class="tcard featured reveal"><span class="tcard-verified">Verified</span><div class="tcard-stars" aria-label="5 stars">★★★★★</div><span class="tcard-quote" aria-hidden="true">"</span><p class="tcard-text">Better Living Reviews completely changed how I buy supplements. The ingredient breakdowns gave me confidence I'd never had before. Found my ideal magnesium stack right here — best sleep of my life.</p><span class="tcard-supplement">Magnesium Glycinate</span><div class="tcard-author"><div class="tcard-avatar av-1" aria-hidden="true">AM</div><div><div class="tcard-name">Amara M.</div><div class="tcard-role">Fitness Coach · Lagos, Nigeria</div></div></div></article>
+      <article class="tcard reveal" style="transition-delay:.12s"><span class="tcard-verified">Verified</span><div class="tcard-stars" aria-label="5 stars">★★★★★</div><span class="tcard-quote" aria-hidden="true">"</span><p class="tcard-text">As a nutritionist, I appreciate that every claim is cited to peer-reviewed research. BLR doesn't accept marketing fluff — they go straight to the clinical evidence. I recommend it to every client.</p><span class="tcard-supplement">Omega-3 Fish Oil</span><div class="tcard-author"><div class="tcard-avatar av-2" aria-hidden="true">SK</div><div><div class="tcard-name">Dr. Sarah K.</div><div class="tcard-role">Nutritionist · London, UK</div></div></div></article>
+      <article class="tcard reveal" style="transition-delay:.24s"><span class="tcard-verified">Verified</span><div class="tcard-stars" aria-label="5 stars">★★★★★</div><span class="tcard-quote" aria-hidden="true">"</span><p class="tcard-text">I wasted years on influencer-pushed supplements that did nothing. After finding BLR I switched to science-backed options and actually started seeing results. Genuinely wish I found this sooner.</p><span class="tcard-supplement">Ashwagandha KSM-66</span><div class="tcard-author"><div class="tcard-avatar av-3" aria-hidden="true">JR</div><div><div class="tcard-name">James R.</div><div class="tcard-role">Entrepreneur · Toronto, Canada</div></div></div></article>
+      <article class="tcard reveal" style="transition-delay:.1s"><span class="tcard-verified">Verified</span><div class="tcard-stars" aria-label="4 stars">★★★★☆</div><span class="tcard-quote" aria-hidden="true">"</span><p class="tcard-text">The scoring methodology is what sets BLR apart. Six dimensions, all explained. I finally understand why a 9.1 supplement might suit me better than a 9.4. Nuance matters and BLR gets that.</p><span class="tcard-supplement">Lion's Mane Extract</span><div class="tcard-author"><div class="tcard-avatar av-4" aria-hidden="true">TP</div><div><div class="tcard-name">Taiwo P.</div><div class="tcard-role">Product Manager · Nairobi, Kenya</div></div></div></article>
+      <article class="tcard reveal" style="transition-delay:.2s"><span class="tcard-verified">Verified</span><div class="tcard-stars" aria-label="5 stars">★★★★★</div><span class="tcard-quote" aria-hidden="true">"</span><p class="tcard-text">Living in Japan, most review sites are US-centric. BLR covers global availability and the reviews apply everywhere. No geo-restrictions — a genuine rarity. Excellent resource.</p><span class="tcard-supplement">Vitamin D3 + K2</span><div class="tcard-author"><div class="tcard-avatar av-5" aria-hidden="true">HY</div><div><div class="tcard-name">Haruto Y.</div><div class="tcard-role">Software Engineer · Tokyo, Japan</div></div></div></article>
+      <article class="tcard reveal" style="transition-delay:.32s"><span class="tcard-verified">Verified</span><div class="tcard-stars" aria-label="5 stars">★★★★★</div><span class="tcard-quote" aria-hidden="true">"</span><p class="tcard-text">I recommended BLR to my entire running club. The sleep and recovery section alone is worth bookmarking. We've all improved our supplement stacks and the results speak at race day.</p><span class="tcard-supplement">Collagen Peptides</span><div class="tcard-author"><div class="tcard-avatar av-6" aria-hidden="true">MC</div><div><div class="tcard-name">Maria C.</div><div class="tcard-role">Marathon Runner · São Paulo, Brazil</div></div></div></article>
+    </div>
+    <div class="trust-bar reveal">
+      <div class="trust-bar-stat"><span class="trust-bar-n">4.9</span><span class="trust-bar-l">Average rating<br>across all reviews</span></div>
+      <div class="trust-bar-divider" aria-hidden="true"></div>
+      <div class="trust-bar-stat"><span class="trust-bar-n">12K+</span><span class="trust-bar-l">Verified online reviews<br>from the community</span></div>
+      <div class="trust-bar-divider" aria-hidden="true"></div>
+      <div class="trust-bar-stat"><span class="trust-bar-n">6</span><span class="trust-bar-l">Continents<br>represented</span></div>
+      <div class="trust-bar-divider" aria-hidden="true"></div>
+      <div class="trust-bar-stat"><span class="trust-bar-n">100%</span><span class="trust-bar-l">Independent<br>no bias, ever</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     NEWSLETTER CTA
+============================================================ -->
+<section class="nl-cta" id="newsletter" aria-labelledby="nl-h">
+  <div class="nl-grid-bg" aria-hidden="true"></div>
+  <div class="nl-top-line" aria-hidden="true"></div>
+  <div class="container">
+    <div class="nl-inner">
+      <div class="nl-copy reveal">
+        <div class="nl-tag"><span class="nl-tag-dot" aria-hidden="true"></span>Weekly Digest</div>
+        <h2 class="nl-title" id="nl-h">Get the Best Reviews<br><em>Delivered Free</em></h2>
+        <p class="nl-sub">Our weekly digest — science-backed supplement reviews, research roundups, and honest wellness insights. No fluff. No spam. Just the good stuff.</p>
+        <ul class="nl-perks">
+          <li>Weekly expert supplement review every Tuesday</li>
+          <li>Exclusive deep dives not published on the site</li>
+          <li>Early access to new category reviews</li>
+          <li>No sponsorships, no paid placements — ever</li>
+          <li>Unsubscribe with one click at any time</li>
+        </ul>
+      </div>
+      <div class="nl-card reveal" style="transition-delay:.18s">
+        <div class="nl-proof">
+          <div class="nl-proof-avatars" aria-hidden="true">
+            <div class="nl-proof-av" style="background:linear-gradient(135deg,#1a4530,#0c2416)">AM</div>
+            <div class="nl-proof-av" style="background:linear-gradient(135deg,#c49a4a,#a07838)">SK</div>
+            <div class="nl-proof-av" style="background:linear-gradient(135deg,#2d6b4a,#1a4530)">JR</div>
+            <div class="nl-proof-av" style="background:linear-gradient(135deg,#4a3020,#2c1c10)">TP</div>
+            <div class="nl-proof-av" style="background:linear-gradient(135deg,#1a3050,#0c1e38)">HY</div>
+          </div>
+          <p class="nl-proof-text">Join <strong>47,000+ visitors</strong><br>already subscribed globally</p>
+        </div>
+        <div class="nl-card-head">Stay Informed</div>
+        <p class="nl-card-sub">One email a week. Science-backed. Always free.</p>
+        <form class="nl-form" onsubmit="handleSub(event)" novalidate>
+          <div class="nl-input-wrap">
+            <span class="nl-input-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <input class="nl-input" type="text" id="nl-name" placeholder="First name (optional)" aria-label="First name" autocomplete="given-name"/>
+          </div>
+          <div class="nl-input-wrap">
+            <span class="nl-input-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <input class="nl-input" type="email" id="nl-email" placeholder="Your email address *" aria-label="Email address" autocomplete="email" required/>
+          </div>
+          <span class="nl-interests-label">I'm interested in (optional)</span>
+          <div class="nl-interests" role="group" aria-label="Topics">
+            <input class="nl-check" type="checkbox" id="i1" value="energy"><label class="nl-check-label" for="i1">Energy &amp; Focus</label>
+            <input class="nl-check" type="checkbox" id="i2" value="sleep"><label class="nl-check-label" for="i2">Sleep &amp; Recovery</label>
+            <input class="nl-check" type="checkbox" id="i3" value="immunity"><label class="nl-check-label" for="i3">Immunity</label>
+            <input class="nl-check" type="checkbox" id="i4" value="gut"><label class="nl-check-label" for="i4">Gut Health</label>
+            <input class="nl-check" type="checkbox" id="i5" value="longevity"><label class="nl-check-label" for="i5">Longevity</label>
+            <input class="nl-check" type="checkbox" id="i6" value="adaptogens"><label class="nl-check-label" for="i6">Adaptogens</label>
+          </div>
+          <button type="submit" class="nl-submit">Subscribe Free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </form>
+        <p class="nl-legal">No spam, ever. Unsubscribe with one click at any time.<br>Your email is never shared with third parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="ft-main">
+      <div>
+        <!--
+          FOOTER LOGO — swap with your image:
+            <a href="/"><img src="your-logo.png" alt="Better Living Reviews" height="36"></a>
+        -->
+        <div class="ft-logo">
+          <svg class="ft-logo-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <circle cx="19" cy="19" r="18.25" stroke="#c49a4a" stroke-width=".5" opacity=".35"/>
+            <circle cx="19" cy="19" r="18" fill="#1a4530"/>
+            <path d="M19 6.5c-5 0-10 4.5-10 10.8C9 24.5 19 33 19 33S29 24.5 29 17.3C29 11 24 6.5 19 6.5z" fill="#c49a4a" opacity=".9"/>
+          </svg>
+          <div class="ft-logo-text">Better Living Reviews<span>Expert Supplement Analysis</span></div>
+        </div>
+        <p class="ft-tagline">Independent, science-backed supplement reviews for health-conscious people around the world. No ads. No sponsors. Just truth.</p>
+        <!--
+          FOOTER SOCIAL LINKS — replace each href with your real URL
+          Pinterest → https://pinterest.com/YOUR-HANDLE
+          Facebook  → https://facebook.com/YOUR-PAGE
+          GitHub    → https://github.com/YOUR-ORG
+        -->
+        <div class="ft-socials" aria-label="Social media">
+          <a class="ft-soc" href="https://pinterest.com/betterlivingreviews" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.08 3.16 9.44 7.63 11.2-.1-.93-.2-2.36.04-3.38.22-.93 1.44-6.1 1.44-6.1s-.37-.73-.37-1.82c0-1.7.99-2.97 2.22-2.97 1.04 0 1.55.78 1.55 1.72 0 1.05-.67 2.62-1.02 4.07-.29 1.22.6 2.2 1.79 2.2 2.14 0 3.79-2.26 3.79-5.52 0-2.89-2.08-4.9-5.05-4.9-3.44 0-5.46 2.58-5.46 5.25 0 1.04.4 2.16.9 2.77a.36.36 0 0 1 .08.34l-.34 1.38c-.05.22-.17.27-.4.16-1.5-.7-2.44-2.9-2.44-4.67 0-3.8 2.76-7.29 7.96-7.29 4.18 0 7.42 2.98 7.42 6.96 0 4.15-2.62 7.49-6.26 7.49-1.22 0-2.37-.64-2.77-1.39l-.75 2.87c-.27 1.04-1 2.36-1.5 3.16C9.58 23.8 10.77 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/></svg></a>
+          <a class="ft-soc" href="https://facebook.com/betterlivingreviews" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.44 18.63 0 12 0S0 5.44 0 12.07c0 6 4.39 10.97 10.13 11.87v-8.4H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.54-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.52c-1.5 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.4C19.61 23.04 24 18.07 24 12.07z"/></svg></a>
+          <a class="ft-soc" href="https://github.com/betterlivingreviews" target="_blank" rel="noopener" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 6.8c1.02.005 2.05.14 3.01.4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.82.58C20.57 21.8 24 17.31 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-col-head">Reviews</div>
+        <ul class="ft-links">
+          <li><a href="#">All Supplements</a></li>
+          <li><a href="#">Energy &amp; Focus</a></li>
+          <li><a href="#">Sleep &amp; Recovery</a></li>
+          <li><a href="#">Gut Health</a></li>
+          <li><a href="#">Heart Health</a></li>
+          <li><a href="#">Vitamins &amp; Minerals</a></li>
+          <li><a href="#">Adaptogens</a></li>
+          <li><a href="#">Longevity &amp; NAD+</a></li>
+          <li><a href="#">Weight Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-head">Company</div>
+        <ul class="ft-links">
+          <li><a href="#">About BLR</a></li>
+          <li><a href="#">Our Methodology</a></li>
+          <li><a href="#">Editorial Team</a></li>
+          <li><a href="#">Community Reviews</a></li>
+          <li><a href="#">Press &amp; Media</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-nl-head">Weekly Digest</div>
+        <p class="ft-nl-sub">Our best supplement reviews, once a week. Free always.</p>
+        <div class="ft-nl-form">
+          <input class="ft-nl-input" type="email" id="ft-email" placeholder="your@email.com" aria-label="Footer newsletter email"/>
+          <button class="ft-nl-btn" onclick="handleFooterSub()">Get Weekly Updates →</button>
+        </div>
+        <p class="ft-nl-note">No spam · Unsubscribe anytime · Free forever</p>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p class="ft-copy">© 2025 Better Living Reviews. All rights reserved.</p>
+      <nav class="ft-legal" aria-label="Legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Disclaimer</a>
+        <a href="#">Cookie Policy</a>
+      </nav>
+      <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">Back to top <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-fab" id="scroll-fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+/* ── Product data ── */
+const PRODUCTS = [
+  { id:1,  name:"Magnesium Glycinate 400mg",       cat:"sleep",       catLabel:"Sleep & Recovery",    bg:"bg-sleep",      icon:"💤", rating:4.9, reviews:1247, score:9.6, badge:"editor", badgeLabel:"Editor's Choice", desc:"Superior absorption form for deeper sleep, muscle relaxation, and cortisol management. Our most-reviewed supplement." },
+  { id:2,  name:"Omega-3 Fish Oil EPA/DHA",         cat:"heart",       catLabel:"Heart Health",        bg:"bg-heart",      icon:"🐟", rating:4.8, reviews:1089, score:9.4, badge:"editor", badgeLabel:"Editor's Choice", desc:"Premium EPA/DHA complex for cardiovascular support, inflammation reduction, and brain health. Molecularly distilled." },
+  { id:3,  name:"Ashwagandha KSM-66",               cat:"adaptogens",  catLabel:"Adaptogens",          bg:"bg-adaptogens", icon:"🌿", rating:4.7, reviews:1102, score:9.4, badge:"top",    badgeLabel:"Top Rated",        desc:"Clinically validated root extract with 24 peer-reviewed studies. Measurable cortisol reduction within 30 days." },
+  { id:4,  name:"Vitamin D3 + K2 5000IU",           cat:"vitamins",    catLabel:"Vitamins & Minerals", bg:"bg-vitamins",   icon:"☀️", rating:4.8, reviews:876,  score:9.3, badge:"editor", badgeLabel:"Editor's Choice", desc:"Synergistic D3/K2 combination for bone density, immune function, and optimal calcium metabolism." },
+  { id:5,  name:"Turmeric Curcumin + BioPerine",    cat:"immunity",    catLabel:"Immunity",            bg:"bg-immunity",   icon:"🟡", rating:4.7, reviews:843,  score:9.1, badge:"editor", badgeLabel:"Editor's Choice", desc:"High-potency curcumin with piperine for enhanced absorption, anti-inflammatory support, and antioxidant protection." },
+  { id:6,  name:"Probiotics 50 Billion CFU",         cat:"gut",         catLabel:"Gut Health",          bg:"bg-gut",        icon:"🦠", rating:4.5, reviews:754,  score:8.8, badge:null,     badgeLabel:null,               desc:"Multi-strain probiotic formula for microbiome balance, improved digestion, and immune resilience." },
+  { id:7,  name:"Lion's Mane Mushroom Extract",      cat:"energy-focus",catLabel:"Energy & Focus",     bg:"bg-energy",     icon:"🍄", rating:4.6, reviews:621,  score:9.1, badge:"top",    badgeLabel:"Top Rated",        desc:"Functional mushroom extract for cognitive clarity, nerve growth factor support, and sustained mental endurance." },
+  { id:8,  name:"CoQ10 Ubiquinol 200mg",             cat:"heart",       catLabel:"Heart Health",        bg:"bg-heart",      icon:"❤️", rating:4.7, reviews:511,  score:9.0, badge:null,     badgeLabel:null,               desc:"Active-form CoQ10 for mitochondrial energy production, cardiovascular protection, and cellular health." },
+  { id:9,  name:"Collagen Peptides Type I & III",    cat:"sleep",       catLabel:"Sleep & Recovery",    bg:"bg-sleep",      icon:"💪", rating:4.6, reviews:589,  score:8.7, badge:null,     badgeLabel:null,               desc:"Hydrolyzed collagen for joint health, skin elasticity, hair and nail strength, and connective tissue repair." },
+  { id:10, name:"Zinc Bisglycinate 30mg",            cat:"immunity",    catLabel:"Immunity",            bg:"bg-immunity",   icon:"🔵", rating:4.5, reviews:432,  score:8.7, badge:null,     badgeLabel:null,               desc:"Premium chelated zinc for immune defence, testosterone support, wound healing, and skin health." },
+  { id:11, name:"Berberine HCl 500mg",               cat:"weight",      catLabel:"Weight Management",   bg:"bg-weight",     icon:"🌱", rating:4.6, reviews:367,  score:9.0, badge:"new",    badgeLabel:"New Review",       desc:"Plant alkaloid with remarkable clinical evidence for blood sugar regulation and metabolic health." },
+  { id:12, name:"NMN 500mg — NAD+ Precursor",        cat:"longevity",   catLabel:"Longevity",           bg:"bg-longevity",  icon:"⚡", rating:4.5, reviews:298,  score:8.9, badge:"new",    badgeLabel:"New Review",       desc:"Next-generation cellular energy and longevity support. NAD+ precursor for DNA repair and metabolic vitality." },
+  { id:13, name:"Rhodiola Rosea 500mg",              cat:"adaptogens",  catLabel:"Adaptogens",          bg:"bg-adaptogens", icon:"🌸", rating:4.5, reviews:319,  score:8.7, badge:null,     badgeLabel:null,               desc:"Evidence-backed adaptogen for stress tolerance, fatigue resistance, and mood stability under pressure." },
+  { id:14, name:"L-Theanine 200mg",                 cat:"energy-focus",catLabel:"Energy & Focus",     bg:"bg-energy",     icon:"🍵", rating:4.6, reviews:548,  score:8.8, badge:null,     badgeLabel:null,               desc:"Calming amino acid for focused, anxiety-free energy. Pairs synergistically with caffeine for clean performance." },
+  { id:15, name:"Psyllium Husk Fibre",               cat:"gut",         catLabel:"Gut Health",          bg:"bg-gut",        icon:"🌾", rating:4.4, reviews:672,  score:8.5, badge:null,     badgeLabel:null,               desc:"Soluble fibre for digestive regularity, cholesterol management, and blood sugar support." },
+];
+
+const PAGE_SIZE = 9;
+let S = { query:'', cat:'all', sort:'default', page:1 };
+
+function starsHTML(r) {
+  return [1,2,3,4,5].map(i =>
+    r >= i   ? '<span class="star-full"  aria-hidden="true">★</span>' :
+    r > i-1  ? '<span class="star-half"  aria-hidden="true">★</span>' :
+               '<span class="star-empty" aria-hidden="true">★</span>'
+  ).join('');
+}
+function badgeCls(t) { return t==='editor'?'badge-editor':t==='top'?'badge-top':t==='new'?'badge-new':''; }
+
+function filtered() {
+  let list = [...PRODUCTS];
+  const q = S.query.toLowerCase().trim();
+  if (S.cat !== 'all') list = list.filter(p => p.cat === S.cat);
+  if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+  switch(S.sort) {
+    case 'rating-high':  list.sort((a,b)=>b.rating-a.rating);   break;
+    case 'rating-low':   list.sort((a,b)=>a.rating-b.rating);   break;
+    case 'reviews-high': list.sort((a,b)=>b.reviews-a.reviews); break;
+    case 'score-high':   list.sort((a,b)=>b.score-a.score);     break;
+    case 'name-az':      list.sort((a,b)=>a.name.localeCompare(b.name)); break;
+  }
+  return list;
+}
+
+function renderGrid() {
+  const grid=document.getElementById('grid'), empty=document.getElementById('empty'), count=document.getElementById('result-count'), more=document.getElementById('load-more');
+  const data=filtered(), slice=data.slice(0,S.page*PAGE_SIZE);
+  grid.querySelectorAll('.pcard').forEach(c=>c.remove());
+  if (!data.length) { empty.classList.add('show'); count.innerHTML=''; more.classList.add('hidden'); return; }
+  empty.classList.remove('show');
+  count.innerHTML = `Showing <strong>${Math.min(slice.length,data.length)}</strong> of <strong>${data.length}</strong> reviews`;
+  slice.forEach((p,i) => {
+    const c=document.createElement('article');
+    c.className='pcard entering'; c.setAttribute('role','listitem'); c.style.animationDelay=`${(i%PAGE_SIZE)*55}ms`;
+    c.innerHTML=`<div class="pcard-visual ${p.bg}"><span aria-hidden="true">${p.icon}</span>${p.badge?`<span class="pcard-badge ${badgeCls(p.badge)}">${p.badgeLabel}</span>`:''}<span class="pcard-score">${p.score}/10</span></div><div class="pcard-body"><div class="pcard-cat">${p.catLabel}</div><div class="pcard-name">${p.name}</div><div class="pcard-rating"><div class="stars" aria-label="${p.rating} stars">${starsHTML(p.rating)}</div><span class="rating-val">${p.rating}</span><span class="rating-ct">(${p.reviews.toLocaleString()} online reviews)</span></div><p class="pcard-desc">${p.desc}</p><div class="pcard-ctas"><button class="btn-review" onclick="showToast('Opening review for ${p.name.replace(/'/g,"\\'")}…')">Read Full Review</button><button class="btn-price" onclick="showToast('Finding best price…')" aria-label="Check price">Price <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></button></div></div>`;
+    grid.insertBefore(c,empty);
+  });
+  more.classList.toggle('hidden', data.length <= S.page*PAGE_SIZE);
+}
+
+document.getElementById('search').addEventListener('input', e => { S.query=e.target.value; S.page=1; document.getElementById('search-clear').classList.toggle('show',!!S.query); renderGrid(); });
+document.getElementById('search-clear').addEventListener('click', () => { document.getElementById('search').value=''; S.query=''; S.page=1; document.getElementById('search-clear').classList.remove('show'); renderGrid(); document.getElementById('search').focus(); });
+document.getElementById('filters').addEventListener('click', e => { const t=e.target.closest('.ftab'); if(!t) return; document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active')); t.classList.add('active'); S.cat=t.dataset.cat; S.page=1; renderGrid(); });
+document.getElementById('sort').addEventListener('change', e => { S.sort=e.target.value; S.page=1; renderGrid(); });
+document.getElementById('load-more').addEventListener('click', () => { S.page++; renderGrid(); });
+
+/* ── Nav ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled',scrollY>48); document.getElementById('scroll-fab').classList.toggle('show',scrollY>400); },{passive:true});
+
+/* ── Mobile drawer ── */
+const ham=document.getElementById('ham'), mob=document.getElementById('mob-drawer');
+ham.addEventListener('click',()=>{ const o=mob.classList.toggle('open'); ham.classList.toggle('open',o); ham.setAttribute('aria-expanded',String(o)); document.body.style.overflow=o?'hidden':''; });
+function closeMob(){ mob.classList.remove('open'); ham.classList.remove('open'); ham.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&mob.classList.contains('open'))closeMob(); });
+
+/* ── Scroll reveal ── */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+/* ── Animated counters ── */
+function animCount(el){ const t=parseInt(el.dataset.target), s=el.dataset.suffix||'', d=1600, st=performance.now(); function tick(n){ const p=Math.min((n-st)/d,1), e=1-Math.pow(1-p,3); el.textContent=Math.round(e*t)+s; if(p<1)requestAnimationFrame(tick); } requestAnimationFrame(tick); }
+const cObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){animCount(e.target);cObs.unobserve(e.target);} }),{threshold:.5});
+document.querySelectorAll('.stat-number[data-target]').forEach(n=>cObs.observe(n));
+
+/* ── Progress bars ── */
+function animBars(){ document.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%'); }
+const bObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){animBars();bObs.unobserve(e.target);} }),{threshold:.3});
+const barsEl=document.getElementById('bars'); if(barsEl) bObs.observe(barsEl);
+
+/* ── Tabs (Deep Dive) ── */
+function switchTab(n){ document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.querySelectorAll('.dtab').forEach(t=>{t.classList.toggle('active',t.dataset.tab===n);t.setAttribute('aria-selected',t.dataset.tab===n?'true':'false');}); document.getElementById('tab-'+n).classList.add('active'); if(n==='scores')setTimeout(animBars,80); }
+
+/* ── Toast ── */
+let _tt; function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('show'),2800); }
+
+/* ── Newsletter forms ── */
+function handleSub(e){ e.preventDefault(); const em=document.getElementById('nl-email').value.trim(); if(!em||!em.includes('@')){showToast('Please enter a valid email address.');return;} const nm=document.getElementById('nl-name').value.trim(); showToast((nm?`Welcome, ${nm}! 🎉`:'🎉 You\'re subscribed!')+' Check your inbox.'); e.target.reset(); }
+function handleFooterSub(){ const em=document.getElementById('ft-email').value.trim(); if(!em||!em.includes('@')){showToast('Please enter a valid email address.');return;} showToast('🎉 Subscribed to the Better Living Reviews weekly digest!'); document.getElementById('ft-email').value=''; }
+
+/* ── Init ── */
+renderGrid();
+</script>
+
+</body>
+</html>
